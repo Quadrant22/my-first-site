@@ -6,4 +6,4 @@ VERSION = "v0.1.1"
 
 @app.get("/", response_class=HTMLResponse)
 def home():
-    return "<h1>Hello world! My Python app is live.</h1>"
+    return f"<h1>Hello world! My Python app is live. ({VERSION})</h1>"
