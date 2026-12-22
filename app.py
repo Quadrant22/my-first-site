@@ -3,7 +3,19 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
 app = FastAPI()
-VERSION = os.getenv("APP_VERSION", "v0.1.2")
+VERSION = os.getenv("APP_VERSION", "v0.2.0")
+
+
+@app.get("/convert")
+def convert(value: float, unit: str = "c_to_f"):
+    conversions = {
+        "c_to_f": ("F", round((value * 9 / 5) + 32, 2)),
+        "f_to_c": ("C", round((value - 32) * 5 / 9, 2)),
+        "km_to_mi": ("mi", round(value * 0.621371, 4)),
+        "mi_to_km": ("km", round(value / 0.621371, 4)),
+    }
+    label, result = conversions.get(unit, ("F", round((value * 9 / 5) + 32, 2)))
+    return {"input": value, "unit": unit, "output_unit": label, "result": result}
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -34,8 +46,10 @@ def home(a: float = 0, b: float = 0, op: str = "add"):
           <input type="number" step="any" name="b" value="{b}" required>
           <button type="submit">=</button>
         </form>
-
         <p><strong>Result:</strong> {a} {symbol} {b} = <strong>{result}</strong></p>
+
+        <h2>Unit Converter API</h2>
+        <p>Try <a href="/convert?value=100&unit=c_to_f">/convert?value=100&amp;unit=c_to_f</a></p>
       </body>
     </html>
     """
