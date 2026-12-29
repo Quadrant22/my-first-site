@@ -63,6 +63,7 @@ def home(a: float = 0, b: float = 0, op: str = "add"):
           <button type="submit">Convert</button>
         </form>
         <p>Try <a href="/convert?value=100&unit=c_to_f">/convert?value=100&amp;unit=c_to_f</a></p>
+        <p>Health: <a href="/health">/health</a></p>
       </body>
     </html>
     """
