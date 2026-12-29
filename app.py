@@ -49,6 +49,16 @@ def home(a: float = 0, b: float = 0, op: str = "add"):
         <p><strong>Result:</strong> {a} {symbol} {b} = <strong>{result}</strong></p>
 
         <h2>Unit Converter API</h2>
+        <form method="get" action="/convert">
+          <input type="number" step="any" name="value" value="100" required>
+          <select name="unit">
+            <option value="c_to_f">C to F</option>
+            <option value="f_to_c">F to C</option>
+            <option value="km_to_mi">km to mi</option>
+            <option value="mi_to_km">mi to km</option>
+          </select>
+          <button type="submit">Convert</button>
+        </form>
         <p>Try <a href="/convert?value=100&unit=c_to_f">/convert?value=100&amp;unit=c_to_f</a></p>
       </body>
     </html>
