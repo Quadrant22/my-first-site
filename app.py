@@ -3,7 +3,10 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
 app = FastAPI()
-VERSION = os.getenv("APP_VERSION", "v0.2.0")
+VERSION = os.getenv("APP_VERSION", "v0.3.0")
+@app.get("/health")
+def health():
+    return {"status": "ok", "version": VERSION}
 
 
 @app.get("/convert")
